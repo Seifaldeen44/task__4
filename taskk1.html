@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="task"></div>
+    <button onclick="add()">click to add image</button>
+        <button onclick="counter()">click to know the number of images</button>
+        <button onclick="remove()">click to remove the last image</button>
+
+
+</body>
+</html>
+
+
+<script>
+        let div = document.getElementById("task")
+    function add()
+    {
+        let img = document.createElement("img")
+        img.setAttribute("class" , "image")
+        img.setAttribute("src" , "image.png")
+        div.appendChild(img)
+        div.insertBefore(img, div.lastChild)
+    }
+    function counter(){
+        console.log(div.childNodes)
+        alert("the number of the images is: " +div.childNodes.length)
+    }
+    function remove(){
+        div.lastChild.remove()
+    }
+</script>

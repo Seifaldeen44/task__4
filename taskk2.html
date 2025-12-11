@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img id="img" src="image.png" alt="">
+    <p id="desc">this is the first image</p>
+    <button onclick="next()">next</button>
+    <button onclick="prev()">prev</button>
+</body>
+</html>
+
+
+<script>
+    let arr = {}
+    arr["image.png"] = "this is the first image"
+    arr["image1.png"] = "this is the second image"
+    arr["image2.png"] = "this is the third image"
+
+    let img = document.getElementById("img")
+    let desc = document.getElementById("desc")
+
+    images = Object.keys(arr)
+    console.log(images)
+    let counter = 0
+    function next(){
+        if(counter < 2| counter >= 0){
+            let newImage = document.getElementById("img")
+            let newDesc = document.getElementById("desc")
+            
+            counter++
+            newDesc.textContent = arr[images[counter]]
+            newImage .setAttribute("src" , images[counter])
+        }
+    }
+    function prev(){
+        if(counter < 2| counter >= 0){
+            let newImage = document.getElementById("img")
+            let newDesc = document.getElementById("desc")
+            counter--
+            newImage .setAttribute("src" , images[counter])
+            newDesc.textContent = arr[images[counter]]
+        }
+    }
+
+
+</script>

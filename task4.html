@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="textPara">Here is a paragraph of text that has various alignment characteristics that can be changed dynamically. Click the radio buttons below to view combinations of text style settings.</p>
+
+    <h3>fontFamily</h3>
+    <input type="radio" name="font" value="arial" onclick="changeFont()" checked> arial<br>
+    <input type="radio" name="font" value="courier" onclick="changeFont()"> courier<br>
+    <input type="radio" name="font" value="georgia" onclick="changeFont()"> georgia<br>
+    <input type="radio" name="font" value="impact" onclick="changeFont()"> impact<br>
+    <input type="radio" name="font" value="times new roman" onclick="changeFont()"> times new roman<br>
+    <input type="radio" name="font" value="verdana" onclick="changeFont()"> verdana<br>
+
+    <h3>textAlign</h3>
+    <input type="radio" name="align" value="left" onclick="changeAlign()" checked> left<br>
+    <input type="radio" name="align" value="center" onclick="changeAlign()"> center<br>
+    <input type="radio" name="align" value="right" onclick="changeAlign()"> right<br>
+    <input type="radio" name="align" value="justify" onclick="changeAlign()"> justify<br>
+
+    <h3>lineHeight</h3>
+    <input type="radio" name="lineHeight" value="normal" onclick="changeLineHeight()" checked> normal<br>
+    <input type="radio" name="lineHeight" value="10px" onclick="changeLineHeight()"> 10px<br>
+    <input type="radio" name="lineHeight" value="15px" onclick="changeLineHeight()"> 15px<br>
+    <input type="radio" name="lineHeight" value="1" onclick="changeLineHeight()"> 1<br>
+
+    <h3>letterSpacing</h3>
+    <input type="radio" name="letterSpacing" value="normal" onclick="changeLetterSpacing()" checked> normal<br>
+    <input type="radio" name="letterSpacing" value="-1px" onclick="changeLetterSpacing()"> -1px<br>
+    <input type="radio" name="letterSpacing" value="2px" onclick="changeLetterSpacing()"> 2px<br>
+    <input type="radio" name="letterSpacing" value="3px" onclick="changeLetterSpacing()"> 3px<br>
+
+    <h3>textIndent</h3>
+    <input type="radio" name="indent" value="0px" onclick="changeIndent()" checked> 0px<br>
+    <input type="radio" name="indent" value="5px" onclick="changeIndent()"> 5px<br>
+    <input type="radio" name="indent" value="15px" onclick="changeIndent()"> 15px<br>
+    <input type="radio" name="indent" value="25px" onclick="changeIndent()"> 25px<br>
+
+    <h3>textTransform</h3>
+    <input type="radio" name="transform" value="none" onclick="changeTransform()" checked> none<br>
+    <input type="radio" name="transform" value="capitalize" onclick="changeTransform()"> capitalize<br>
+    <input type="radio" name="transform" value="uppercase" onclick="changeTransform()"> uppercase<br>
+    <input type="radio" name="transform" value="lowercase" onclick="changeTransform()"> lowercase<br>
+
+    <h3>textDecoration</h3>
+    <input type="radio" name="decoration" value="none" onclick="changeDecoration()" checked> none<br>
+    <input type="radio" name="decoration" value="line-through" onclick="changeDecoration()"> line-through<br>
+    <input type="radio" name="decoration" value="overline" onclick="changeDecoration()"> overline<br>
+    <input type="radio" name="decoration" value="underline" onclick="changeDecoration()"> underline<br>
+</body>
+</html>
+
+<script>
+    let para = document.getElementById("textPara");
+
+    function changeFont() {
+        let selected = document.querySelector('input[name="font"]:checked').value;
+        para.style.fontFamily = selected;
+    }
+
+    function changeAlign() {
+        let selected = document.querySelector('input[name="align"]:checked').value;
+        para.style.textAlign = selected;
+    }
+
+    function changeLineHeight() {
+        let selected = document.querySelector('input[name="lineHeight"]:checked').value;
+        para.style.lineHeight = selected;
+    }
+
+    function changeLetterSpacing() {
+        let selected = document.querySelector('input[name="letterSpacing"]:checked').value;
+        para.style.letterSpacing = selected;
+    }
+
+    function changeIndent() {
+        let selected = document.querySelector('input[name="indent"]:checked').value;
+        para.style.textIndent = selected;
+    }
+
+    function changeTransform() {
+        let selected = document.querySelector('input[name="transform"]:checked').value;
+        para.style.textTransform = selected;
+    }
+
+    function changeDecoration() {
+        let selected = document.querySelector('input[name="decoration"]:checked').value;
+        para.style.textDecoration = selected;
+    }
+</script>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input id="input" type="text">
+    <button id="add" onclick="add()"> add </button>
+    <div id="tasks"></div>
+</body>
+</html>
+
+
+<script>
+    let newDiv = document.getElementById("tasks")
+
+    function add(){
+        let input = document.getElementById("input").value
+        let task = document.createElement("div")
+        task.textContent = input
+        newDiv.appendChild(task)
+
+        let rmvbutton = document.createElement("button")
+        rmvbutton.textContent = "remove"
+
+        task.appendChild(rmvbutton)
+
+        rmvbutton.onclick = function(){
+            newDiv.removeChild(task)
+        }
+        
+    }
+</script>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="regForm" action="thankyou.html" method="get">
+        <label>Full Name:</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Enter your Name:" required>
+        <span id="nameError" style="color:red; display:none;">invalid name</span>
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br><br>
+
+        <label>City:</label>
+        <select id="city" name="city">
+            <option value="Cairo">Cairo</option>
+            <option value="Alexandria">Alexandria</option>
+            <option value="Giza">Giza</option>
+            <option value="Luxor">Luxor</option>
+        </select>
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password" name="password">
+        <br><br>
+
+        <label>Repeat Password:</label>
+        <input type="password" id="repeatPassword" name="repeatPassword">
+        <span id="passwordError" style="color:red; display:none;">password and repeat password should be the same</span>
+        <br><br>
+
+        <input type="checkbox" id="terms" name="terms" required>
+        <label>I accept the terms and conditions</label>
+        <br><br>
+
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html>
+
+<script>
+    let fullNameInput = document.getElementById("fullName");
+    let nameError = document.getElementById("nameError");
+    let passwordInput = document.getElementById("password");
+    let repeatPasswordInput = document.getElementById("repeatPassword");
+    let passwordError = document.getElementById("passwordError");
+
+    function validateName() {
+        let name = fullNameInput.value;
+        if (name === "" || name.length <= 3) {
+            nameError.style.display = "inline";
+            fullNameInput.style.backgroundColor = "gray";
+            fullNameInput.focus();
+            fullNameInput.select();
+            return false;
+        } else {
+            nameError.style.display = "none";
+            fullNameInput.style.backgroundColor = "white";
+            return true;
+        }
+    }
+
+    function validatePassword() {
+        let password = passwordInput.value;
+        let repeatPassword = repeatPasswordInput.value;
+        
+        if (password === "" || repeatPassword === "" || password !== repeatPassword) {
+            passwordError.style.display = "inline";
+            repeatPasswordInput.style.backgroundColor = "gray";
+            return false;
+        } else {
+            passwordError.style.display = "none";
+            repeatPasswordInput.style.backgroundColor = "white";
+            passwordInput.style.backgroundColor = "white";
+            return true;
+        }
+    }
+
+    fullNameInput.onfocus = function() {
+        fullNameInput.style.border = "solid 1px blue";
+    }
+
+    fullNameInput.onblur = function() {
+        fullNameInput.style.border = "";
+        validateName();
+    }
+
+    repeatPasswordInput.onblur = function() {
+        validatePassword();
+    }
+</script>
